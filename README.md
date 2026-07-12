@@ -121,6 +121,18 @@ These runs were generated through the live app during development.
   - track competitor pricing and market share
   - monitor regulatory outcomes around FSD / Autopilot
 
+## Demo Screenshots
+
+These screenshots show the rendered research results in the app.
+
+### AAPL
+
+![AAPL research result](./public/apple.png)
+
+### RELIANCE.NS
+
+![RELIANCE.NS research result](./public/reliance.png)
+
 ## What I Would Improve with More Time
 
 - add grounded web search and financial APIs for fresher, more verifiable inputs

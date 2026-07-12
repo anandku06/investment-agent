@@ -129,9 +129,3 @@ These runs were generated through the live app during development.
 - add charts for financial metrics and trend comparison
 - expand to multi-agent specialization for business, financials, and risk
 - add evaluation and tracing with LangSmith
-
-## AI Usage
-
-AI usage was mandatory for this assignment, and I used AI heavily during implementation for architecture iteration, prompt design, debugging, and code generation.
-
-If submitting for bonus points, include the relevant LLM chat/session logs alongside the code zip.

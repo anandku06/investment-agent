@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "Unable to run research.";
-    const missingKey = message.includes("GOOGLE_API_KEY");
+    const missingKey = message.includes("OPENROUTER_API_KEY");
     const quotaExceeded =
       message.includes("429 Too Many Requests") ||
       message.toLowerCase().includes("quota exceeded");
@@ -27,9 +27,9 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error: missingKey
-          ? "Set GOOGLE_API_KEY in .env.local before running live research."
+          ? "Set OPENROUTER_API_KEY in .env.local before running live research."
           : quotaExceeded
-            ? "Gemini API quota is temporarily exhausted. Wait a moment and retry, or switch to a paid plan / different model."
+            ? "OpenRouter rate limits or quota are temporarily exhausted. Wait a moment and retry, or switch models."
             : message,
       },
       { status: missingKey || quotaExceeded ? 500 : 400 }

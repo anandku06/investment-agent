@@ -1,5 +1,5 @@
 import { END, START, StateGraph } from "@langchain/langgraph";
-import { getGeminiModel } from "@/lib/gemini";
+import { getModel } from "@/lib/llm";
 import { buildDecisionPrompt, researchResultSchema } from "./prompts";
 import { AgentState, type AgentStateType, type ResearchResult } from "./state";
 import { collectResearch, planResearch } from "./tools";
@@ -21,7 +21,7 @@ async function deciderNode(state: AgentStateType) {
     throw new Error("Research data is required before a verdict can be made.");
   }
 
-  const decider = getGeminiModel().withStructuredOutput<
+  const decider = getModel().withStructuredOutput<
     Omit<ResearchResult, "id" | "companyName" | "createdAt" | "sources">
   >(researchResultSchema, { name: "InvestmentResearchResult" });
 

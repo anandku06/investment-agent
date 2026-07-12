@@ -14,21 +14,22 @@ The product uses the assignment stack directly:
 
 - `Next.js` for frontend and backend
 - `LangChain.js` and `LangGraph.js` for the AI workflow
-- `Gemini 2.5 Flash` as the LLM provider
+- `OpenRouter` as the LLM provider
 
 ## How to Run It
 
 ### Requirements
 
 - Node.js
-- a `GOOGLE_API_KEY`
+- an `OPENROUTER_API_KEY`
 
 ### Environment
 
 Create `.env.local` in the project root:
 
 ```bash
-GOOGLE_API_KEY=your_google_api_key
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL=~openai/gpt-latest
 ```
 
 ### Install and run
@@ -44,7 +45,8 @@ Then open `http://localhost:3000`.
 
 - The main backend route is `POST /api/research`.
 - The app stores the last few completed runs in browser local storage for quick replay.
-- If Gemini free-tier quota is exhausted, the API returns a friendly retry message.
+- `OPENROUTER_MODEL` is optional; if omitted the app uses `~openai/gpt-latest`.
+- If OpenRouter rate limits or quota kick in, the API returns a friendly retry message.
 
 ## How It Works
 
@@ -85,7 +87,7 @@ The graph flow is:
 - I used `LangGraph` even though the workflow is small, because the assignment asked for `LangChain.js / LangGraph.js` and it makes the agent steps explicit and extensible.
 - I chose structured outputs instead of free-form text so the UI can reliably render metrics, sources, risks, and verdicts.
 - I did not add a database yet. For the current scope, browser-local history is enough to demonstrate end-to-end functionality and keep the MVP tight.
-- I did not integrate live search / finance APIs yet. The current version relies on Gemini for research synthesis and clearly marks some metrics as needing verification.
+- I did not integrate live search / finance APIs yet. The current version relies on OpenRouter-routed LLM synthesis and clearly marks some metrics as needing verification.
 
 ## Example Runs
 

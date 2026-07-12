@@ -1,4 +1,4 @@
-import { getGeminiModel } from "@/lib/gemini";
+import { getModel } from "@/lib/llm";
 import {
   buildPlannerPrompt,
   buildResearchPrompt,
@@ -76,7 +76,7 @@ const researchSchema = {
 } as const;
 
 export async function planResearch(company: string): Promise<ResearchTask[]> {
-  const planner = getGeminiModel().withStructuredOutput<{ tasks: ResearchTask[] }>(
+  const planner = getModel().withStructuredOutput<{ tasks: ResearchTask[] }>(
     plannerSchema,
     { name: "ResearchPlan" }
   );
@@ -89,7 +89,7 @@ export async function collectResearch(
   company: string,
   plan: ResearchTask[]
 ): Promise<ResearchData> {
-  const researcher = getGeminiModel().withStructuredOutput<ResearchData>(
+  const researcher = getModel().withStructuredOutput<ResearchData>(
     researchSchema,
     { name: "CompanyResearchData" }
   );
